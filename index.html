@@ -23,9 +23,7 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 22px 14px;
-  background:
-    radial-gradient(circle at 50% 0%, #fffaf4, transparent 55%),
-    var(--fundo);
+  background: radial-gradient(circle at 50% 0%, #fffaf4, transparent 55%), var(--fundo);
   color: var(--texto);
   font-family: Georgia, serif;
 }
@@ -159,12 +157,6 @@ button {
   letter-spacing: 1px;
   cursor: pointer;
   margin-top: 18px;
-  transition: .2s;
-}
-
-.btn:hover {
-  background: #364354;
-  transform: translateY(-2px);
 }
 
 .btn.secondary {
@@ -219,16 +211,10 @@ button {
   font-size: 14px;
   color: var(--texto);
   cursor: pointer;
-  transition: .2s;
   line-height: 1.5;
 }
 
-.answer:hover {
-  border-color: var(--principal);
-  background: #EEE8E0;
-  transform: translateX(3px);
-}
-
+.answer:hover,
 .answer.selected {
   background: var(--principal);
   color: white;
@@ -238,13 +224,11 @@ button {
 .result-card {
   background: var(--principal);
   color: white;
-  padding: 25px 18px;
+  padding: 22px 18px;
   border: 2px solid var(--dourado);
   border-radius: 18px;
-  max-width: 310px;
+  max-width: 340px;
   margin: 15px auto 25px;
-  text-align: center;
-  position: relative;
   outline: 1px solid var(--dourado);
   outline-offset: -9px;
 }
@@ -256,10 +240,29 @@ button {
   margin-top: 15px;
 }
 
-.result-card .symbol {
-  font-size: 76px;
-  color: #E7CBA5;
-  margin: 22px 0;
+.result-image {
+  display: block;
+  width: 100%;
+  max-width: 235px;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  margin: 20px auto;
+  border: 2px solid var(--dourado);
+  border-radius: 9px;
+  background: #EFE5DC;
+  animation: revelar .9s ease;
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) scale(1);
+  }
 }
 
 .result-card h2 {
@@ -276,7 +279,7 @@ button {
 .result-card .tagline {
   font-size: 12px;
   color: #EAE0D5;
-  margin: 15px 0 25px;
+  margin: 15px 0;
   font-style: italic;
 }
 
@@ -321,13 +324,10 @@ button {
   <p>✧ TAROT DO FANDOM ✧</p>
 </header>
 
-<!-- TELA INICIAL -->
-
 <section id="intro" class="screen active">
 
   <div class="hero">
     <div class="symbol">☾ ✧ ☽</div>
-
     <small>AS CARTAS FORAM LANÇADAS...</small>
 
     <h2>Qual carta do Tarot é você?</h2>
@@ -351,8 +351,6 @@ button {
   </button>
 
 </section>
-
-<!-- TELA DAS PERGUNTAS -->
 
 <section id="quiz" class="screen">
 
@@ -381,8 +379,6 @@ button {
 
 </section>
 
-<!-- TELA DO RESULTADO -->
-
 <section id="result" class="screen">
 
   <div class="panel">
@@ -395,9 +391,14 @@ button {
 
     <div class="result-card">
 
-      <div class="arcana" id="resultArcana"></div>
+      <div class="arcana" id="resultArcana">ARCANO MAIOR</div>
 
-      <div class="symbol" id="resultSymbol"></div>
+      <img
+        id="resultImage"
+        class="result-image"
+        src=""
+        alt="Carta de Tarot"
+      >
 
       <h2 id="resultName"></h2>
 
@@ -443,14 +444,12 @@ button {
 
 <script>
 
-// CARTAS E RESULTADOS PROVISÓRIOS
-
 const cards = {
 
   cobra: {
     name: "A Cobra",
     tarot: "A ESTRELA",
-    symbol: "✧",
+    image: "./a-cobra.jpg",
     tagline: "A observadora das entrelinhas",
     description:
       "Você tem um olhar atento e uma curiosidade que vai além do óbvio. Percebe detalhes, conecta pistas e adora descobrir aquilo que está escondido nas entrelinhas. No universo dos fandoms, sua intuição e capacidade de observação fazem de você alguém que sempre parece saber que existe algo a mais por trás de uma história."
@@ -459,7 +458,7 @@ const cards = {
   fanfiqueire: {
     name: "O Fanfiqueire",
     tarot: "A RODA DA FORTUNA",
-    symbol: "☸",
+    image: "./o-fanfiqueire.jpg",
     tagline: "A força das reviravoltas",
     description:
       "Você é movido pela criatividade, pelo inesperado e por tudo aquilo que pode mudar de uma hora para outra. Adora novidades, teorias, acontecimentos surpreendentes e aquela reviravolta que ninguém imaginava. No fandom, você representa a energia que movimenta as coisas e transforma qualquer momento em uma nova possibilidade."
@@ -468,7 +467,7 @@ const cards = {
   escritor: {
     name: "O Escritor",
     tarot: "O MAGO",
-    symbol: "✒",
+    image: "./o-escritor.jpg",
     tagline: "Aquele que transforma ideias em mundos",
     description:
       "Sua imaginação não conhece limites. Você consegue transformar pensamentos em histórias, personagens em universos e pequenas ideias em grandes acontecimentos. Sua criatividade é sua maior ferramenta. No mundo das fanfics, você é quem dá vida às possibilidades e mostra que uma boa história pode começar com apenas algumas palavras."
@@ -477,7 +476,7 @@ const cards = {
   shipp: {
     name: "O Shipp",
     tarot: "OS ENAMORADOS",
-    symbol: "♡",
+    image: "./o-shipp.jpg",
     tagline: "A conexão está em tudo",
     description:
       "Você acredita na força das conexões e sabe reconhecer uma boa química entre personagens. Um olhar, uma conversa ou um pequeno gesto já são suficientes para despertar sua imaginação. Para você, as relações dão vida às histórias, e não existe nada melhor do que acompanhar uma conexão que faz o coração bater mais forte."
@@ -486,15 +485,13 @@ const cards = {
   leitor: {
     name: "O Leitor",
     tarot: "O LOUCO",
-    symbol: "☾",
+    image: "./o-leitor.jpg",
     tagline: "A alma aventureira das histórias",
     description:
       "Você está sempre pronto para embarcar em uma nova aventura. Sua curiosidade faz com que descubra histórias, personagens e universos que nunca imaginou conhecer. Você não precisa saber exatamente onde uma narrativa vai chegar: o prazer está em descobrir o caminho. No fandom, cada nova leitura é uma possibilidade de viver algo diferente."
   }
 
 };
-
-// PERGUNTAS
 
 const questions = [
 
@@ -577,11 +574,9 @@ const questions = [
 
 ];
 
-// CONTROLE DO QUIZ
-
 let currentQuestion = 0;
-
 let scores = {};
+let finished = false;
 
 const intro = document.getElementById("intro");
 const quiz = document.getElementById("quiz");
@@ -609,6 +604,7 @@ function showScreen(screen) {
 
 function startQuiz() {
   currentQuestion = 0;
+  finished = false;
   resetScores();
   showScreen(quiz);
   showQuestion();
@@ -630,7 +626,6 @@ function showQuestion() {
   document.getElementById("questionText").textContent = q.text;
 
   const answers = document.getElementById("answers");
-
   answers.innerHTML = "";
 
   q.options.forEach(option => {
@@ -643,7 +638,6 @@ function showQuestion() {
     button.addEventListener("click", () => {
 
       const buttons = answers.querySelectorAll("button");
-
       buttons.forEach(btn => btn.disabled = true);
 
       button.classList.add("selected");
@@ -651,7 +645,6 @@ function showQuestion() {
       scores[option.card]++;
 
       setTimeout(() => {
-
         currentQuestion++;
 
         if (currentQuestion < questions.length) {
@@ -659,7 +652,6 @@ function showQuestion() {
         } else {
           showResult();
         }
-
       }, 250);
 
     });
@@ -670,18 +662,15 @@ function showQuestion() {
 
 }
 
-// RESULTADO
-
 function showResult() {
 
-  let maxScore = Math.max(...Object.values(scores));
+  finished = true;
 
-  let winners = Object.keys(scores).filter(
+  const maxScore = Math.max(...Object.values(scores));
+
+  const winners = Object.keys(scores).filter(
     key => scores[key] === maxScore
   );
-
-  // Em caso de empate, uma das cartas empatadas
-  // será escolhida aleatoriamente.
 
   const winner = winners[
     Math.floor(Math.random() * winners.length)
@@ -689,11 +678,9 @@ function showResult() {
 
   const card = cards[winner];
 
-  document.getElementById("resultArcana").textContent =
-    "ARCANO MAIOR";
-
-  document.getElementById("resultSymbol").textContent =
-    card.symbol;
+  document.getElementById("resultImage").src = card.image;
+  document.getElementById("resultImage").alt =
+    "Carta " + card.name;
 
   document.getElementById("resultName").textContent =
     card.name;
@@ -707,8 +694,6 @@ function showResult() {
   document.getElementById("resultDescription").textContent =
     card.description;
 
-  // Guardar o resultado para compartilhamento.
-
   window.quizResult = card;
 
   document.getElementById("shareStatus").textContent = "";
@@ -716,8 +701,6 @@ function showResult() {
   showScreen(result);
 
 }
-
-// COMPARTILHAR
 
 document.getElementById("shareBtn").addEventListener("click", async () => {
 
@@ -743,11 +726,12 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
 
       await navigator.clipboard.writeText(message);
 
-      status.textContent = "Resultado copiado! Agora é só compartilhar.";
+      status.textContent =
+        "Resultado copiado! Agora é só compartilhar.";
 
     } else {
 
-      status.textContent = "Compartilhe seu resultado: " + message;
+      status.textContent = "Seu resultado: " + message;
 
     }
 
@@ -759,13 +743,13 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
 
 });
 
-// REINICIAR
-
 document.getElementById("startBtn").addEventListener("click", startQuiz);
 
 document.getElementById("restartBtn").addEventListener("click", () => {
   showScreen(intro);
 });
+
+resetScores();
 
 </script>
 
