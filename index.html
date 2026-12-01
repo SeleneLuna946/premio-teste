@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prêmio FanficShow - Tarot</title>
+<meta name="theme-color" content="#4C5A6D">
+<title>Prêmio FanficShow | Tarot</title>
 
 <style>
 :root {
@@ -60,7 +61,6 @@ button {
   font-size: 13px;
   letter-spacing: 2px;
   color: #857768;
-  margin: 0;
 }
 
 .screen {
@@ -156,7 +156,11 @@ button {
   font-size: 14px;
   letter-spacing: 1px;
   cursor: pointer;
-  margin-top: 18px;
+  margin-top: 15px;
+}
+
+.btn:disabled {
+  opacity: .6;
 }
 
 .btn.secondary {
@@ -189,8 +193,8 @@ button {
 }
 
 .question {
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 21px;
+  line-height: 1.5;
   color: var(--principal);
   margin-bottom: 24px;
   text-align: center;
@@ -211,10 +215,15 @@ button {
   font-size: 14px;
   color: var(--texto);
   cursor: pointer;
-  line-height: 1.5;
+  line-height: 1.6;
+  transition: .2s;
 }
 
-.answer:hover,
+.answer:hover {
+  border-color: var(--principal);
+  background: #EEE8E0;
+}
+
 .answer.selected {
   background: var(--principal);
   color: white;
@@ -251,18 +260,6 @@ button {
   border: 2px solid var(--dourado);
   border-radius: 9px;
   background: #EFE5DC;
-  animation: revelar .9s ease;
-}
-
-@keyframes revelar {
-  from {
-    opacity: 0;
-    transform: rotateY(90deg) scale(.8);
-  }
-  to {
-    opacity: 1;
-    transform: rotateY(0) scale(1);
-  }
 }
 
 .result-card h2 {
@@ -270,13 +267,13 @@ button {
   margin: 8px 0;
 }
 
-.result-card .tarot-name {
+.tarot-name {
   color: #E7CBA5;
   font-size: 13px;
   letter-spacing: 2px;
 }
 
-.result-card .tagline {
+.tagline {
   font-size: 12px;
   color: #EAE0D5;
   margin: 15px 0;
@@ -287,8 +284,17 @@ button {
   line-height: 1.9;
   font-size: 15px;
   color: #55504B;
-  text-align: center;
+  text-align: left;
   margin: 15px 0;
+  white-space: pre-line;
+}
+
+.result-extra {
+  color: var(--principal);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: left;
+  margin-top: 18px;
 }
 
 .result-note {
@@ -296,6 +302,13 @@ button {
   color: #897D70;
   line-height: 1.6;
   margin-top: 22px;
+}
+
+.share-status {
+  font-size: 12px;
+  color: var(--principal);
+  line-height: 1.6;
+  margin-top: 12px;
 }
 
 .footer {
@@ -307,9 +320,17 @@ button {
 }
 
 @media (max-width: 380px) {
-  .hero h2 { font-size: 25px; }
-  .question { font-size: 19px; }
-  .panel { padding: 20px 15px; }
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .question {
+    font-size: 19px;
+  }
+
+  .panel {
+    padding: 20px 15px;
+  }
 }
 </style>
 </head>
@@ -324,23 +345,26 @@ button {
   <p>✧ TAROT DO FANDOM ✧</p>
 </header>
 
+<!-- INÍCIO -->
+
 <section id="intro" class="screen active">
 
   <div class="hero">
     <div class="symbol">☾ ✧ ☽</div>
+
     <small>AS CARTAS FORAM LANÇADAS...</small>
 
-    <h2>Qual carta do Tarot é você?</h2>
+    <h2>Qual carta de Tarot é você?</h2>
 
     <p>
-      Entre histórias, personagens, teorias e romances,
-      existe uma carta que representa sua essência no
-      universo das fanfics.
+      Entre fanfics, livros e histórias originais,
+      cada pessoa tem sua própria maneira de viver 
+      a literatura.
     </p>
 
     <p>
       Responda às perguntas e descubra qual arcano
-      acompanha sua jornada!
+      representa você nesse universo!
     </p>
   </div>
 
@@ -352,13 +376,15 @@ button {
 
 </section>
 
+<!-- PERGUNTAS -->
+
 <section id="quiz" class="screen">
 
   <div class="panel">
 
     <div class="progress-info">
       <span id="questionNumber">PERGUNTA 1</span>
-      <span id="questionTotal">1 DE 7</span>
+      <span id="questionTotal">1 DE 20</span>
     </div>
 
     <div class="progress">
@@ -379,6 +405,8 @@ button {
 
 </section>
 
+<!-- RESULTADO -->
+
 <section id="result" class="screen">
 
   <div class="panel">
@@ -391,13 +419,13 @@ button {
 
     <div class="result-card">
 
-      <div class="arcana" id="resultArcana">ARCANO MAIOR</div>
+      <div class="arcana">ARCANO MAIOR</div>
 
       <img
         id="resultImage"
         class="result-image"
         src=""
-        alt="Carta de Tarot"
+        alt="Sua carta do Tarot"
       >
 
       <h2 id="resultName"></h2>
@@ -414,6 +442,16 @@ button {
 
     <p class="result-description" id="resultDescription"></p>
 
+    <div class="result-extra">
+      <strong>Sua essência:</strong>
+      <span id="resultEssence"></span>
+    </div>
+
+    <div class="result-extra">
+      <strong>Seu lembrete:</strong>
+      <span id="resultReminder"></span>
+    </div>
+
     <div class="ornamento">✦ ✧ ✦</div>
 
     <p class="result-note">
@@ -423,10 +461,14 @@ button {
     </p>
 
     <button class="btn" id="shareBtn">
-      COMPARTILHAR MEU RESULTADO
+      ✧ COMPARTILHAR MEU RESULTADO
     </button>
 
-    <p id="shareStatus" style="font-size:12px;color:#4C5A6D;"></p>
+    <button class="btn secondary" id="downloadBtn">
+      BAIXAR MINHA IMAGEM
+    </button>
+
+    <p id="shareStatus" class="share-status" aria-live="polite"></p>
 
     <button class="btn secondary" id="restartBtn">
       FAZER O QUIZ NOVAMENTE
@@ -444,139 +486,316 @@ button {
 
 <script>
 
+// ENDEREÇO DO SITE
+
+const SITE_URL = window.location.href
+  .split("?")[0]
+  .split("#")[0];
+
+// CARTAS E DESCRIÇÕES
+
 const cards = {
 
   cobra: {
     name: "A Cobra",
     tarot: "A ESTRELA",
     image: "./a-cobra.jpg",
-    tagline: "A observadora das entrelinhas",
-    description:
-      "Você tem um olhar atento e uma curiosidade que vai além do óbvio. Percebe detalhes, conecta pistas e adora descobrir aquilo que está escondido nas entrelinhas. No universo dos fandoms, sua intuição e capacidade de observação fazem de você alguém que sempre parece saber que existe algo a mais por trás de uma história."
+    tagline: "Uma presença que inspira e deixa sua marca.",
+    description: `Você é A Estrela! Uma presença que chama atenção, inspira quem está por perto e dificilmente passa despercebida. No universo literário, você tem aquela energia de quem faz parte da comunidade de maneira muito própria: participa, compartilha, movimenta conversas e deixa um pouquinho de si em cada espaço que ocupa.
+
+A Cobra representa seu carisma, sua confiança e sua capacidade de despertar curiosidade. Você pode até não perceber, mas sua maneira de falar sobre uma história, apresentar uma indicação ou participar de uma atividade faz com que outras pessoas também queiram se aproximar. Existe algo muito particular na sua presença, uma identidade que vai sendo construída naturalmente.
+
+Você não precisa estar no centro de todas as conversas para ser lembrado. Às vezes, basta uma opinião marcante, uma recomendação certeira ou aquele comentário que ninguém esperava para deixar sua assinatura no fandom.
+
+A Estrela também fala sobre inspiração e autenticidade. Ela lembra que cada pessoa contribui para uma comunidade de um jeito diferente e que não existe apenas uma maneira de fazer parte de algo. Seu brilho está justamente em não precisar ser igual a ninguém.`,
+    essence: "Carisma, autenticidade, presença e inspiração.",
+    reminder: "Não diminua sua participação só porque ela é diferente dos outros. Você também faz parte daquilo que torna esse universo especial."
   },
 
   fanfiqueire: {
     name: "O Fanfiqueire",
     tarot: "A RODA DA FORTUNA",
     image: "./o-fanfiqueire.jpg",
-    tagline: "A força das reviravoltas",
-    description:
-      "Você é movido pela criatividade, pelo inesperado e por tudo aquilo que pode mudar de uma hora para outra. Adora novidades, teorias, acontecimentos surpreendentes e aquela reviravolta que ninguém imaginava. No fandom, você representa a energia que movimenta as coisas e transforma qualquer momento em uma nova possibilidade."
+    tagline: "A força das reviravoltas.",
+    description: `Você é A Roda da Fortuna! Se existe alguém que sabe que uma história pode mudar completamente de direção em um único capítulo, essa pessoa provavelmente é você. Sua relação com o universo das fanfics é marcada pela curiosidade, pela emoção e pela vontade de acompanhar tudo o que acontece.
+
+O Fanfiqueire vive intensamente cada descoberta. Uma atualização inesperada pode transformar seu dia, uma teoria pode render horas de conversa e uma reviravolta bem construída é capaz de fazer você repensar tudo o que acreditava saber sobre aquela história. Você gosta de estar por dentro, acompanhar os acontecimentos e descobrir até onde a narrativa pode chegar.
+
+A Roda da Fortuna representa movimento, mudanças e ciclos. Por isso, combina com quem não se contenta em conhecer apenas o começo de uma história: quer acompanhar as transformações, as surpresas e todas as possibilidades que aparecem pelo caminho. Você entende que uma narrativa está sempre em movimento e que, muitas vezes, o melhor está justamente naquilo que ainda não aconteceu.
+
+Sua curiosidade também faz de você alguém que movimenta o fandom. Você compartilha teorias, reage às novidades e encontra outras pessoas que estão tão envolvidas quanto você. Afinal, algumas emoções ficam ainda melhores quando temos alguém com quem comentar depois.`,
+    essence: "Curiosidade, intensidade, entusiasmo e amor pelas reviravoltas.",
+    reminder: "Aproveite cada capítulo da jornada. Nem sempre precisamos saber o que vem depois para aproveitar uma boa história."
   },
 
   escritor: {
     name: "O Escritor",
     tarot: "O MAGO",
     image: "./o-escritor.jpg",
-    tagline: "Aquele que transforma ideias em mundos",
-    description:
-      "Sua imaginação não conhece limites. Você consegue transformar pensamentos em histórias, personagens em universos e pequenas ideias em grandes acontecimentos. Sua criatividade é sua maior ferramenta. No mundo das fanfics, você é quem dá vida às possibilidades e mostra que uma boa história pode começar com apenas algumas palavras."
+    tagline: "Aquele que transforma ideias em mundos.",
+    description: `Você é O Mago! Sua relação com as histórias passa pela imaginação, pela criatividade e pela capacidade de enxergar possibilidades onde outras pessoas talvez não percebam nada além de uma ideia inicial.
+
+O Escritor representa quem gosta de transformar pensamentos em narrativas. Você pode gostar de construir personagens, imaginar universos, desenvolver conflitos ou pensar em como uma pequena situação poderia se transformar em uma história inteira. Para você, a criatividade não precisa de uma ocasião especial: às vezes, uma conversa, uma música ou uma cena cotidiana já é suficiente para despertar uma ideia.
+
+A carta O Mago simboliza iniciativa, habilidade e potencial criativo. Ela representa aquela vontade de tirar algo da imaginação e dar forma a isso. Nem toda ideia precisa virar uma obra completa, nem toda história precisa seguir um planejamento perfeito. O mais importante é a liberdade de experimentar, descobrir caminhos e encontrar sua própria maneira de contar.
+
+E mesmo que você ainda não tenha começado a escrever, essa carta também pode representar seu olhar criativo. Talvez você imagine finais alternativos, pense em acontecimentos que gostaria de ver ou tenha vontade de experimentar a criação de uma história algum dia.
+
+Você tem uma relação especial com as possibilidades. Onde existe uma história, existe também a chance de imaginar outra.`,
+    essence: "Criatividade, iniciativa, imaginação e expressão.",
+    reminder: "Não espere ter todas as respostas para começar. Às vezes, uma boa história nasce justamente quando você decide experimentar."
   },
 
   shipp: {
     name: "O Shipp",
     tarot: "OS ENAMORADOS",
     image: "./o-shipp.jpg",
-    tagline: "A conexão está em tudo",
-    description:
-      "Você acredita na força das conexões e sabe reconhecer uma boa química entre personagens. Um olhar, uma conversa ou um pequeno gesto já são suficientes para despertar sua imaginação. Para você, as relações dão vida às histórias, e não existe nada melhor do que acompanhar uma conexão que faz o coração bater mais forte."
+    tagline: "A conexão está em tudo.",
+    description: `Você é Os Enamorados! Para você, uma história pode ter mistérios, aventuras e acontecimentos grandiosos, mas existe algo que sempre merece uma atenção especial: as relações entre os personagens.
+
+O Shipp representa quem se encanta pelas conexões, pelos sentimentos e por tudo aquilo que acontece entre duas pessoas. Você percebe os detalhes de uma interação, gosta de acompanhar a construção de uma relação e provavelmente já se pegou torcendo por um casal muito antes de os próprios personagens entenderem o que sentem.
+
+Essa carta não fala apenas de romance. Ela também representa vínculos, escolhas, afinidades e a maneira como as pessoas transformam umas às outras. Por isso, você pode se interessar tanto por um casal cheio de química quanto por uma amizade construída aos poucos, uma parceria improvável ou uma relação marcada por conflitos e reconciliações.
+
+Você sabe que uma boa dinâmica entre personagens pode transformar completamente uma narrativa. Um diálogo bem escrito, um gesto pequeno ou uma mudança na maneira como alguém trata outra pessoa podem ser suficientes para conquistar sua atenção.
+
+E, claro, quando existe um casal que você ama, é difícil não querer acompanhar cada momento. Você gosta de torcer, criar expectativas e aproveitar todas as pequenas demonstrações de afeto que uma história oferece.`,
+    essence: "Conexão, afeto, sensibilidade e encanto pelas relações.",
+    reminder: "As relações são feitas de detalhes. Continue valorizando as pequenas coisas que tornam cada conexão única."
   },
 
   leitor: {
     name: "O Leitor",
     tarot: "O LOUCO",
     image: "./o-leitor.jpg",
-    tagline: "A alma aventureira das histórias",
-    description:
-      "Você está sempre pronto para embarcar em uma nova aventura. Sua curiosidade faz com que descubra histórias, personagens e universos que nunca imaginou conhecer. Você não precisa saber exatamente onde uma narrativa vai chegar: o prazer está em descobrir o caminho. No fandom, cada nova leitura é uma possibilidade de viver algo diferente."
+    tagline: "A alma aventureira das histórias.",
+    description: `Você é O Louco! E isso é um elogio literário. Sua relação com as histórias é marcada pela descoberta, pela curiosidade e pela disposição de se aventurar por universos que ainda não conhece.
+
+O Leitor representa quem encontra nas páginas uma oportunidade de conhecer novos personagens, acompanhar jornadas diferentes e experimentar sentimentos que talvez não fizessem parte de sua rotina. Você não precisa escrever uma história para fazer parte desse universo: seu olhar, suas interpretações e seu carinho pelas narrativas também são formas importantes de participação.
+
+A carta O Louco simboliza novos começos, liberdade e a coragem de seguir por caminhos desconhecidos. Ela combina com quem está sempre disposto a experimentar uma leitura diferente, conhecer um novo autor ou dar uma chance àquela história que apareceu inesperadamente na lista de recomendações.
+
+Talvez você seja aquela pessoa que começa uma leitura sem saber muito bem o que esperar e, quando percebe, já está completamente envolvida. Ou talvez goste de explorar gêneros diferentes, guardar indicações e montar uma lista de próximas leituras que parece crescer mais rápido do que você consegue acompanhar.
+
+Você também tem uma característica especial: sabe que cada leitura é uma experiência. Algumas histórias viram favoritas, outras surpreendem, algumas deixam saudade e outras simplesmente abrem espaço para a próxima aventura.`,
+    essence: "Descoberta, curiosidade, liberdade e amor pela leitura.",
+    reminder: "Você não precisa criar histórias para fazer parte desse mundo. Cada leitor também ajuda uma história a continuar existindo."
   }
 
 };
 
+// 20 PERGUNTAS
+// Cada alternativa segue a chave de programação fornecida.
+
 const questions = [
 
-  {
-    text: "Você encontra uma fanfic nova. O que faz você querer continuar lendo?",
-    options: [
-      { text: "Pistas escondidas e detalhes que parecem significar mais.", card: "cobra" },
-      { text: "Uma reviravolta que muda completamente a história.", card: "fanfiqueire" },
-      { text: "Uma ideia original e uma narrativa bem construída.", card: "escritor" },
-      { text: "A química entre os personagens desde a primeira cena.", card: "shipp" },
-      { text: "A sensação de embarcar em uma aventura desconhecida.", card: "leitor" }
-    ]
-  },
+{
+text: "Você começa uma história e percebe que existe um detalhe estranho logo no primeiro capítulo. O que faz?",
+options: [
+{letter:"A",text:"Volto ao início para procurar pistas e tentar entender o que está acontecendo.",card:"cobra"},
+{letter:"B",text:"Continuo lendo, porque adoro quando uma história me surpreende.",card:"fanfiqueire"},
+{letter:"C",text:"Fico imaginando as possibilidades e pensando em como desenvolveria aquela ideia.",card:"escritor"},
+{letter:"D",text:"Quero descobrir o que esse mistério significa para a relação entre os personagens.",card:"shipp"}
+]
+},
 
-  {
-    text: "No universo dos fandoms, qual costuma ser o seu papel?",
-    options: [
-      { text: "Criar histórias, cenas e universos inteiros.", card: "escritor" },
-      { text: "Explorar recomendações e descobrir novas histórias.", card: "leitor" },
-      { text: "Perceber teorias e conectar pistas.", card: "cobra" },
-      { text: "Analisar interações e torcer por casais ou duplas.", card: "shipp" },
-      { text: "Aparecer com ideias inesperadas e movimentar tudo.", card: "fanfiqueire" }
-    ]
-  },
+{
+text: "Uma história que você acompanha há algum tempo finalmente atualiza. Qual é sua reação?",
+options: [
+{letter:"A",text:"Abro assim que posso. Minha curiosidade não vai esperar muito.",card:"fanfiqueire"},
+{letter:"B",text:"Já começo a pensar em como a história pode terminar e em quais caminhos ela pode seguir.",card:"escritor"},
+{letter:"C",text:"Vou correndo ler e depois quero conversar com alguém sobre tudo o que aconteceu.",card:"shipp"},
+{letter:"D",text:"Espero um momento tranquilo para aproveitar cada detalhe da leitura.",card:"leitor"}
+]
+},
 
-  {
-    text: "Quando uma história chega ao capítulo final, o que você mais espera?",
-    options: [
-      { text: "Uma conclusão que valorize a conexão entre personagens.", card: "shipp" },
-      { text: "Uma última reviravolta que ninguém previu.", card: "fanfiqueire" },
-      { text: "Um encerramento que abra portas para novas aventuras.", card: "leitor" },
-      { text: "Um desfecho cheio de significado e pistas amarradas.", card: "cobra" },
-      { text: "Um final bem construído que recompense toda a jornada.", card: "escritor" }
-    ]
-  },
+{
+text: "Quando você encontra uma história que realmente gosta, o que costuma acontecer?",
+options: [
+{letter:"A",text:"Quero compartilhar a descoberta e fazer outras pessoas conhecerem também.",card:"escritor"},
+{letter:"B",text:"Começo a imaginar outras cenas, possibilidades e até histórias que poderiam nascer dali.",card:"shipp"},
+{letter:"C",text:"Fico especialmente envolvido com os personagens e suas relações.",card:"leitor"},
+{letter:"D",text:"Guardo aquela história com carinho e procuro outras que me proporcionem a mesma sensação.",card:"cobra"}
+]
+},
 
-  {
-    text: "Se pudesse escolher um papel em uma equipe criativa, qual seria?",
-    options: [
-      { text: "A pessoa que experimenta, explora e dá opiniões.", card: "leitor" },
-      { text: "A pessoa que transforma ideias em capítulos.", card: "escritor" },
-      { text: "A pessoa que traz ideias inesperadas para a mesa.", card: "fanfiqueire" },
-      { text: "A pessoa que investiga detalhes e percebe o que falta.", card: "cobra" },
-      { text: "A pessoa que desenvolve as relações e dinâmicas.", card: "shipp" }
-    ]
-  },
+{
+text: "Em um fandom, qual situação mais combina com você?",
+options: [
+{letter:"A",text:"Ser a pessoa que aparece com teorias, comentários e reações a cada novidade.",card:"shipp"},
+{letter:"B",text:"Acompanhar as conversas, observar as novidades e descobrir o que está acontecendo.",card:"leitor"},
+{letter:"C",text:"Participar das discussões e deixar minha marca nas conversas.",card:"cobra"},
+{letter:"D",text:"Imaginar novas histórias e possibilidades para aquele universo.",card:"fanfiqueire"}
+]
+},
 
-  {
-    text: "Quando uma teoria começa a circular no fandom, como você reage?",
-    options: [
-      { text: "Adoro especular e imaginar os cenários mais inesperados.", card: "fanfiqueire" },
-      { text: "Procuro indícios antes de acreditar.", card: "cobra" },
-      { text: "Analiso o que isso pode mudar entre os personagens.", card: "shipp" },
-      { text: "Vou atrás da história para descobrir por conta própria.", card: "leitor" },
-      { text: "Penso em como essa teoria poderia virar uma trama.", card: "escritor" }
-    ]
-  },
+{
+text: "Se pudesse passar uma tarde inteira em uma atividade literária, qual escolheria?",
+options: [
+{letter:"A",text:"Descobrir histórias novas e montar uma lista enorme de próximas leituras.",card:"leitor"},
+{letter:"B",text:"Criar uma ideia do zero e ver até onde minha imaginação consegue chegar.",card:"cobra"},
+{letter:"C",text:"Conversar sobre personagens, casais e relações que mereciam mais atenção.",card:"fanfiqueire"},
+{letter:"D",text:"Participar de uma atividade com outras pessoas e fazer a experiência acontecer.",card:"escritor"}
+]
+},
 
-  {
-    text: "Qual detalhe costuma conquistar você em uma fanfic?",
-    options: [
-      { text: "Um símbolo ou detalhe recorrente com significado oculto.", card: "cobra" },
-      { text: "Diálogos e momentos que revelam uma conexão.", card: "shipp" },
-      { text: "Uma construção criativa e cenas marcantes.", card: "escritor" },
-      { text: "Um universo novo que dá vontade de explorar.", card: "leitor" },
-      { text: "Uma surpresa que vira a história de cabeça para baixo.", card: "fanfiqueire" }
-    ]
-  },
+{
+text: "Você termina uma história e fica com aquela sensação de que ainda não está pronto para se despedir. O que faz?",
+options: [
+{letter:"A",text:"Procuro outras histórias daquele universo para continuar por perto.",card:"cobra"},
+{letter:"B",text:"Releio minhas cenas favoritas, porque algumas despedidas podem esperar.",card:"fanfiqueire"},
+{letter:"C",text:"Imagino como poderia existir uma continuação ou um novo caminho para a história.",card:"escritor"},
+{letter:"D",text:"Quero conversar com alguém sobre tudo o que senti durante a leitura.",card:"shipp"}
+]
+},
 
-  {
-    text: "O que mais te empolga em uma premiação literária?",
-    options: [
-      { text: "Aplaudir quem dá vida a mundos e narrativas.", card: "escritor" },
-      { text: "Celebrar quem surpreende e muda o rumo do jogo.", card: "fanfiqueire" },
-      { text: "Reconhecer quem deixa pistas e referências inteligentes.", card: "cobra" },
-      { text: "Descobrir novas obras e se deixar levar pela leitura.", card: "leitor" },
-      { text: "Comemorar histórias que fazem a gente torcer por conexões.", card: "shipp" }
-    ]
-  }
+{
+text: "Quando uma história apresenta um personagem novo, o que mais chama sua atenção?",
+options: [
+{letter:"A",text:"Sua personalidade e a maneira como ele se destaca na narrativa.",card:"fanfiqueire"},
+{letter:"B",text:"Seu passado, seus conflitos e as possibilidades que ainda podem ser exploradas.",card:"escritor"},
+{letter:"C",text:"As relações que ele pode construir com os outros personagens.",card:"shipp"},
+{letter:"D",text:"A curiosidade de descobrir quem ele é e qual será seu papel na história.",card:"leitor"}
+]
+},
+
+{
+text: "Você está em uma conversa sobre uma fanfic que todo mundo está lendo. Como participa?",
+options: [
+{letter:"A",text:"Trago minhas impressões e não escondo quando uma cena me surpreendeu.",card:"escritor"},
+{letter:"B",text:"Quero saber o que aconteceu, porque ainda estou tentando acompanhar todas as novidades.",card:"shipp"},
+{letter:"C",text:"Comento sobre os relacionamentos e as interações que mais me chamaram a atenção.",card:"leitor"},
+{letter:"D",text:"Compartilho minhas interpretações e até ideias para possíveis acontecimentos.",card:"cobra"}
+]
+},
+
+{
+text: "Qual dessas situações seria mais difícil de resistir?",
+options: [
+{letter:"A",text:"Encontrar uma história com uma premissa tão interessante que você precisa começar imediatamente.",card:"shipp"},
+{letter:"B",text:"Ter uma ideia que parece pequena, mas que começa a ganhar vida na sua cabeça.",card:"leitor"},
+{letter:"C",text:"Descobrir que dois personagens têm uma química que você não consegue ignorar.",card:"cobra"},
+{letter:"D",text:"Encontrar uma oportunidade de participar de algo especial com a comunidade.",card:"fanfiqueire"}
+]
+},
+
+{
+text: "Quando alguém pede uma indicação de leitura, como você reage?",
+options: [
+{letter:"A",text:"Já penso em várias histórias e quero encontrar uma que combine perfeitamente com a pessoa.",card:"leitor"},
+{letter:"B",text:"Indico aquela história que me deixou completamente envolvido e que ainda rende comentários.",card:"cobra"},
+{letter:"C",text:"Procuro uma narrativa com personagens e relacionamentos que possam conquistar quem vai ler.",card:"fanfiqueire"},
+{letter:"D",text:"Gosto de apresentar histórias que talvez ainda não tenham recebido a atenção que merecem.",card:"escritor"}
+]
+},
+
+{
+text: "Imagine que você encontrou uma comunidade literária cheia de pessoas que gostam das mesmas histórias que você. O que mais gostaria de fazer?",
+options: [
+{letter:"A",text:"Conhecer pessoas, participar das conversas e aproveitar as atividades.",card:"cobra"},
+{letter:"B",text:"Trocar ideias sobre histórias, personagens e teorias.",card:"fanfiqueire"},
+{letter:"C",text:"Compartilhar minhas criações e desenvolver projetos com outras pessoas.",card:"escritor"},
+{letter:"D",text:"Encontrar novas leituras e acompanhar as descobertas da comunidade.",card:"shipp"}
+]
+},
+
+{
+text: "Um personagem toma uma decisão completamente inesperada. Qual é seu primeiro pensamento?",
+options: [
+{letter:"A",text:"O que aconteceu para ele chegar a essa decisão? Preciso entender melhor!",card:"fanfiqueire"},
+{letter:"B",text:"Isso pode mudar tudo. Quero descobrir quais serão as consequências.",card:"escritor"},
+{letter:"C",text:"Como essa decisão vai afetar as pessoas importantes para ele?",card:"shipp"},
+{letter:"D",text:"Que oportunidade interessante para explorar novos caminhos na história!",card:"leitor"}
+]
+},
+
+{
+text: "Qual elogio sobre sua participação no universo literário deixaria você mais feliz?",
+options: [
+{letter:"A",text:"Você sempre encontra histórias incríveis para indicar!",card:"escritor"},
+{letter:"B",text:"Suas ideias e histórias têm uma identidade muito própria.",card:"shipp"},
+{letter:"C",text:"Você sempre deixa as conversas mais interessantes e movimentadas.",card:"leitor"},
+{letter:"D",text:"Você entende tão bem as relações entre os personagens!",card:"cobra"}
+]
+},
+
+{
+text: "Quando uma história começa a ficar muito emocionante, o que acontece com você?",
+options: [
+{letter:"A",text:"Preciso continuar lendo, mesmo que tenha planejado fazer outras coisas.",card:"shipp"},
+{letter:"B",text:"Começo a pensar em todas as possibilidades para os próximos capítulos.",card:"leitor"},
+{letter:"C",text:"Fico especialmente atento às reações e aos sentimentos dos personagens.",card:"cobra"},
+{letter:"D",text:"Quero compartilhar minhas reações com alguém que esteja acompanhando também.",card:"fanfiqueire"}
+]
+},
+
+{
+text: "Se pudesse escolher um presente relacionado ao universo literário, qual seria?",
+options: [
+{letter:"A",text:"Um livro ou uma seleção de histórias que eu ainda não conheço.",card:"leitor"},
+{letter:"B",text:"Um caderno especial para registrar ideias, cenas e projetos.",card:"cobra"},
+{letter:"C",text:"Algo que represente meu casal ou meus personagens favoritos.",card:"fanfiqueire"},
+{letter:"D",text:"Uma experiência para participar de um evento ou atividade literária.",card:"escritor"}
+]
+},
+
+{
+text: "Você encontra uma história com uma proposta diferente de tudo que já leu. O que mais te atrai?",
+options: [
+{letter:"A",text:"A oportunidade de conhecer um universo completamente novo.",card:"cobra"},
+{letter:"B",text:"A possibilidade de acompanhar personagens e relações fora do comum.",card:"fanfiqueire"},
+{letter:"C",text:"A liberdade de explorar uma ideia que pode render muitas possibilidades narrativas.",card:"escritor"},
+{letter:"D",text:"A chance de descobrir algo que ainda não está sendo comentado por todo mundo.",card:"shipp"}
+]
+},
+
+{
+text: "Qual seria sua contribuição em um grande projeto de fandom?",
+options: [
+{letter:"A",text:"Ajudar a criar histórias, desenvolver ideias e transformar possibilidades em narrativas.",card:"fanfiqueire"},
+{letter:"B",text:"Divulgar o projeto, chamar pessoas e fazer com que ele seja conhecido.",card:"escritor"},
+{letter:"C",text:"Acompanhar tudo de perto, participar das atividades e aproveitar cada novidade.",card:"shipp"},
+{letter:"D",text:"Contribuir com ideias sobre personagens, casais e suas dinâmicas.",card:"leitor"}
+]
+},
+
+{
+text: "Quando você gosta muito de um personagem, qual é sua tendência?",
+options: [
+{letter:"A",text:"Quero conhecer todas as histórias em que ele aparece.",card:"escritor"},
+{letter:"B",text:"Fico pensando em tudo o que poderia acontecer com ele em outras situações.",card:"shipp"},
+{letter:"C",text:"Presto atenção em suas relações e em como elas influenciam sua trajetória.",card:"leitor"},
+{letter:"D",text:"Acabo falando dele em tantas conversas que as pessoas já sabem que gosto muito!",card:"cobra"}
+]
+},
+
+{
+text: "Você recebe a notícia de que vai acontecer uma atividade especial na comunidade. O que mais te anima?",
+options: [
+{letter:"A",text:"Conhecer pessoas e participar de algo que reúna todo mundo.",card:"shipp"},
+{letter:"B",text:"Ter a oportunidade de compartilhar uma criação ou desenvolver uma ideia.",card:"leitor"},
+{letter:"C",text:"Descobrir novas histórias, participar das leituras e acompanhar as indicações.",card:"cobra"},
+{letter:"D",text:"Conversar sobre personagens, casais e acontecimentos que movimentam o fandom.",card:"fanfiqueire"}
+]
+},
+
+{
+text: "Se sua relação com as histórias pudesse ser resumida em uma coisa, qual seria?",
+options: [
+{letter:"A",text:"A vontade de descobrir mundos novos e nunca ficar sem uma boa história.",card:"leitor"},
+{letter:"B",text:"A necessidade de imaginar, criar e dar vida a ideias.",card:"cobra"},
+{letter:"C",text:"A emoção de acompanhar acontecimentos, teorias e reviravoltas.",card:"fanfiqueire"},
+{letter:"D",text:"O prazer de encontrar conexões entre personagens e se apaixonar por suas relações.",card:"escritor"}
+]
+}
 
 ];
 
+// CONTROLE
+
 let currentQuestion = 0;
 let scores = {};
-let finished = false;
+let answered = false;
 
 const intro = document.getElementById("intro");
 const quiz = document.getElementById("quiz");
@@ -599,18 +818,26 @@ function showScreen(screen) {
 
   screen.classList.add("active");
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 function startQuiz() {
   currentQuestion = 0;
-  finished = false;
+  answered = false;
   resetScores();
+
   showScreen(quiz);
   showQuestion();
 }
 
+// MOSTRAR PERGUNTAS
+
 function showQuestion() {
+
+  answered = false;
 
   const q = questions[currentQuestion];
 
@@ -633,18 +860,26 @@ function showQuestion() {
     const button = document.createElement("button");
 
     button.className = "answer";
-    button.textContent = option.text;
+    button.textContent = option.letter + ") " + option.text;
 
     button.addEventListener("click", () => {
 
+      if (answered) return;
+
+      answered = true;
+
       const buttons = answers.querySelectorAll("button");
-      buttons.forEach(btn => btn.disabled = true);
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+      });
 
       button.classList.add("selected");
 
       scores[option.card]++;
 
       setTimeout(() => {
+
         currentQuestion++;
 
         if (currentQuestion < questions.length) {
@@ -652,6 +887,7 @@ function showQuestion() {
         } else {
           showResult();
         }
+
       }, 250);
 
     });
@@ -662,9 +898,9 @@ function showQuestion() {
 
 }
 
-function showResult() {
+// RESULTADO
 
-  finished = true;
+function showResult() {
 
   const maxScore = Math.max(...Object.values(scores));
 
@@ -678,7 +914,10 @@ function showResult() {
 
   const card = cards[winner];
 
+  window.quizResult = card;
+
   document.getElementById("resultImage").src = card.image;
+
   document.getElementById("resultImage").alt =
     "Carta " + card.name;
 
@@ -694,7 +933,11 @@ function showResult() {
   document.getElementById("resultDescription").textContent =
     card.description;
 
-  window.quizResult = card;
+  document.getElementById("resultEssence").textContent =
+    card.essence;
+
+  document.getElementById("resultReminder").textContent =
+    card.reminder;
 
   document.getElementById("shareStatus").textContent = "";
 
@@ -702,52 +945,402 @@ function showResult() {
 
 }
 
-document.getElementById("shareBtn").addEventListener("click", async () => {
+// GERAR IMAGEM VERTICAL
+
+function roundedRect(ctx, x, y, w, h, r, fill, stroke) {
+
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+
+  const words = String(text).split(/\s+/);
+
+  let line = "";
+  let currentY = y;
+
+  words.forEach(word => {
+
+    const testLine = line ? line + " " + word : word;
+
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+
+      ctx.fillText(line, x, currentY);
+
+      line = word;
+      currentY += lineHeight;
+
+    } else {
+
+      line = testLine;
+
+    }
+
+  });
+
+  if (line) {
+    ctx.fillText(line, x, currentY);
+  }
+
+  return currentY;
+
+}
+
+function loadImage(src) {
+
+  return new Promise(resolve => {
+
+    const image = new Image();
+
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+
+    image.src = src;
+
+  });
+
+}
+
+async function createStoryImage(card) {
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 1080;
+  canvas.height = 1920;
+
+  const ctx = canvas.getContext("2d");
+
+  const image = await loadImage(card.image);
+
+  ctx.fillStyle = "#EFE5DC";
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  roundedRect(
+    ctx, 55, 55, 970, 1810, 45,
+    "#4C5A6D", "#C6A477"
+  );
+
+  roundedRect(
+    ctx, 80, 80, 920, 1760, 32,
+    null, "#C6A477"
+  );
+
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#E8D3B5";
+  ctx.font = "28px Georgia";
+  ctx.fillText("✧ UMA EXPERIÊNCIA ESPECIAL ✧", 540, 170);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 56px Georgia";
+  ctx.fillText("PRÊMIO FANFICSHOW", 540, 265);
+
+  ctx.fillStyle = "#E8D3B5";
+  ctx.font = "32px Georgia";
+  ctx.fillText("MINHA CARTA DO TAROT É...", 540, 340);
+
+  roundedRect(
+    ctx, 205, 390, 670, 850, 18,
+    "#EFE5DC", "#C6A477"
+  );
+
+  if (image) {
+
+    const maxW = 630;
+    const maxH = 810;
+
+    const ratio = Math.min(
+      maxW / image.width,
+      maxH / image.height
+    );
+
+    const width = image.width * ratio;
+    const height = image.height * ratio;
+
+    const x = 540 - width / 2;
+    const y = 815 - height / 2;
+
+    ctx.drawImage(image, x, y, width, height);
+
+  } else {
+
+    ctx.fillStyle = "#4C5A6D";
+    ctx.font = "28px Georgia";
+    ctx.fillText("Imagem da carta indisponível", 540, 815);
+
+  }
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 76px Georgia";
+  ctx.fillText(card.name.toUpperCase(), 540, 1330);
+
+  ctx.fillStyle = "#E8D3B5";
+  ctx.font = "34px Georgia";
+  ctx.fillText(card.tarot, 540, 1395);
+
+  ctx.fillStyle = "#F5EADF";
+  ctx.font = "italic 29px Georgia";
+
+  drawWrappedText(
+    ctx,
+    card.essence,
+    540,
+    1500,
+    820,
+    42
+  );
+
+  ctx.fillStyle = "#E8D3B5";
+  ctx.font = "28px Georgia";
+  ctx.fillText("QUAL É A SUA CARTA?", 540, 1640);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "23px Arial";
+
+  drawWrappedText(
+    ctx,
+    SITE_URL,
+    540,
+    1700,
+    820,
+    34
+  );
+
+  ctx.fillStyle = "#C6A477";
+  ctx.font = "30px Georgia";
+  ctx.fillText("✧ ☾ ✧", 540, 1800);
+
+  return new Promise(resolve => {
+
+    canvas.toBlob(blob => {
+      resolve(blob);
+    }, "image/png");
+
+  });
+
+}
+
+// BAIXAR IMAGEM
+
+function getFilename(card) {
+
+  const slug = card.name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-");
+
+  return "resultado-fanficshow-" + slug + ".png";
+
+}
+
+function downloadBlob(blob, filename) {
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 3000);
+
+}
+
+async function downloadResultImage() {
 
   const card = window.quizResult;
 
-  const message =
-    "No Prêmio FanficShow, minha carta do Tarot é " +
-    card.name + " (" + card.tarot + ")! " +
-    card.tagline + " Descubra qual é a sua também!";
+  if (!card) return;
 
+  const button = document.getElementById("downloadBtn");
   const status = document.getElementById("shareStatus");
+
+  button.disabled = true;
+  button.textContent = "GERANDO IMAGEM...";
 
   try {
 
-    if (navigator.share) {
+    const blob = await createStoryImage(card);
+
+    if (!blob) {
+      throw new Error("Falha ao gerar imagem.");
+    }
+
+    downloadBlob(blob, getFilename(card));
+
+    status.textContent =
+      "Sua imagem foi baixada! Agora você pode publicá-la.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    status.textContent =
+      "Não foi possível gerar a imagem. Tente novamente.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "BAIXAR MINHA IMAGEM";
+
+  }
+
+}
+
+// COMPARTILHAMENTO
+
+async function shareResult() {
+
+  const card = window.quizResult;
+
+  if (!card) return;
+
+  const button = document.getElementById("shareBtn");
+  const status = document.getElementById("shareStatus");
+
+  button.disabled = true;
+  button.textContent = "PREPARANDO SUA IMAGEM...";
+
+  status.textContent = "Criando sua arte vertical...";
+
+  try {
+
+    const blob = await createStoryImage(card);
+
+    if (!blob) {
+      throw new Error("Não foi possível gerar a imagem.");
+    }
+
+    const file = new File(
+      [blob],
+      getFilename(card),
+      { type: "image/png" }
+    );
+
+    const message =
+      "Minha carta no Prêmio FanficShow é " +
+      card.name + " — " + card.tarot + "! " +
+      "Qual será a sua? Descubra aqui: " + SITE_URL;
+
+    const canShareImage =
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] });
+
+    if (canShareImage) {
 
       await navigator.share({
+        files: [file],
         title: "Meu resultado - Prêmio FanficShow",
         text: message
       });
 
-    } else if (navigator.clipboard && window.isSecureContext) {
-
-      await navigator.clipboard.writeText(message);
-
       status.textContent =
-        "Resultado copiado! Agora é só compartilhar.";
+        "Sua arte está pronta para compartilhar!";
 
     } else {
 
-      status.textContent = "Seu resultado: " + message;
+      downloadBlob(blob, getFilename(card));
+
+      status.textContent =
+        "Imagem baixada! Agora você pode compartilhar seu resultado.";
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share({
+            title: "Meu resultado - Prêmio FanficShow",
+            text: message
+          });
+
+        } catch (error) {
+
+          if (error.name !== "AbortError") {
+            status.textContent =
+              "Imagem baixada! Compartilhe também o link: " + SITE_URL;
+          }
+
+        }
+
+      } else {
+
+        status.textContent =
+          "Imagem baixada! Link do quiz: " + SITE_URL;
+
+      }
 
     }
 
   } catch (error) {
 
-    status.textContent = "Seu resultado: " + message;
+    if (error.name === "AbortError") {
+
+      status.textContent = "Compartilhamento cancelado.";
+
+    } else {
+
+      console.error(error);
+
+      status.textContent =
+        "Não foi possível compartilhar automaticamente. Tente baixar a imagem.";
+
+    }
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "✧ COMPARTILHAR MEU RESULTADO";
 
   }
 
-});
+}
 
-document.getElementById("startBtn").addEventListener("click", startQuiz);
+// BOTÕES
 
-document.getElementById("restartBtn").addEventListener("click", () => {
-  showScreen(intro);
-});
+document.getElementById("startBtn")
+  .addEventListener("click", startQuiz);
+
+document.getElementById("restartBtn")
+  .addEventListener("click", () => {
+    showScreen(intro);
+  });
+
+document.getElementById("shareBtn")
+  .addEventListener("click", shareResult);
+
+document.getElementById("downloadBtn")
+  .addEventListener("click", downloadResultImage);
 
 resetScores();
 
